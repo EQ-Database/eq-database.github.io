@@ -68,7 +68,7 @@ nav button.on{color:var(--accent);font-weight:700}
 <script>
 (function(){
 var DB,plants=[],lastBackup=null,tab="collection",q="",editing=null,msg="",lang="en",wishes=[],wq="",wgf="",wsort="pri",wedit=null,genera=[],gf="",fns=[],fq="",fmode="plant",fpre="",ftax=null,fedit=null,fdef={},notes=[],nq="",nedit=null,lastFull=null,pending=null,fview=null,csort="name",pview=null,vstack=[],wview=null,nview=null,dirty=0,pdirty=0,quiet=true,mprefix="EQ",sf="growing",xf="";
-var APP_VERSION="1.8.0",APP_DATE="2026-11-29";
+var APP_VERSION="1.8.1",APP_DATE="2026-11-29";
 function touch(n){if(quiet)return;dirty+=(n||1);setMeta("dirty",dirty).catch(function(){})}
 function touchP(n){if(quiet)return;pdirty+=(n||1);setMeta("pdirty",pdirty).catch(function(){})}
 var ST=["Unknown","Confirmed"];
@@ -112,7 +112,7 @@ function priLabel(k){return (PRI.filter(function(x){return x[0]===k})[0]||PRI[1]
 function seenOf(w){return (Array.isArray(w.seen)?w.seen:[]).slice().sort(function(a,b){return String(b.d||"").localeCompare(String(a.d||""))})}
 function seenText(x){return [x.d,x.w,x.p].filter(Boolean).join(" · ")}
 function wishGenusFilter(){var cnt={};wishes.forEach(function(w){if(w.genus)cnt[w.genus]=(cnt[w.genus]||0)+1});var L=Object.keys(cnt).sort(function(a,b){return a.localeCompare(b)});if(wgf&&!cnt[wgf])wgf="";
- return '<select id="wgf"><option value="">All genera ('+wishes.length+')</option>'+L.map(function(g){return '<option value="'+esc(g)+'"'+(g===wgf?" selected":"")+">"+esc(g)+" ("+cnt[g]+")</option>"}).join("")+"</select>"}
+ return '<select id="wgf"><option value="">'+esc((lang==="ja"?"すべての属":"All genera")+nParen([nUnit(L.length,"g"),nUnit(wishes.length,"i")]))+'</option>'+L.map(function(g){return '<option value="'+esc(g)+'"'+(g===wgf?" selected":"")+">"+esc(g+nParen([nUnit(cnt[g],"i")]))+"</option>"}).join("")+"</select>"}
 function wishSorter(){var nm=function(a,b){return String(a.taxon||"").localeCompare(String(b.taxon||""),"ja",{numeric:true,sensitivity:"base"})},nw=function(a,b){return (b.created||0)-(a.created||0)};
  if(wsort==="name")return function(a,b){return nm(a,b)||nw(a,b)};if(wsort==="new")return nw;if(wsort==="old")return function(a,b){return nw(b,a)};
  return function(a,b){return PRK[priOf(a)]-PRK[priOf(b)]||nm(a,b)}}
@@ -302,13 +302,16 @@ function sharedFromJson(arr){return arr.map(function(r){return {id:str(r.id,100)
 var PRESET=["Euphorbia","Gasteria","Haworthia"];
 function allGenera(){var s={};PRESET.concat(genera).concat(plants.map(function(p){return p.genus})).concat(wishes.map(function(w){return w.genus})).forEach(function(g){if(g)s[g]=1});return Object.keys(s).sort(function(a,b){return a.localeCompare(b)})}
 function colGenera(){var s={};basePlants().forEach(function(p){if(p.genus)s[p.genus]=1});return Object.keys(s).sort(function(a,b){return a.localeCompare(b)})}
+/* Count labels for filter menus, e.g. "All genera (12 genera · 345 plants)" / "すべての属(12属・345株)" */
+function nUnit(n,u){if(lang==="ja")return n+{g:"属",s:"種",p:"株",i:"件"}[u];return n+" "+(u==="g"?(n===1?"genus":"genera"):u==="s"?"species":u==="p"?(n===1?"plant":"plants"):(n===1?"item":"items"))}
+function nParen(a){return lang==="ja"?"("+a.join("・")+")":" ("+a.join(" · ")+")"}
 function genusFilter(){var L=colGenera(),B=basePlants();if(gf&&L.indexOf(gf)<0)gf="";var cnt={};B.forEach(function(p){if(p.genus)cnt[p.genus]=(cnt[p.genus]||0)+1});
- return '<select id="gf"><option value="">All genera ('+B.length+')</option>'+L.map(function(g){return '<option value="'+esc(g)+'"'+(g===gf?" selected":"")+">"+esc(g)+" ("+cnt[g]+")</option>"}).join("")+"</select>"}
+ return '<select id="gf"><option value="">'+esc((lang==="ja"?"すべての属":"All genera")+nParen([nUnit(L.length,"g"),nUnit(B.length,"p")]))+'</option>'+L.map(function(g){return '<option value="'+esc(g)+'"'+(g===gf?" selected":"")+">"+esc(g+nParen([nUnit(cnt[g],"p")]))+"</option>"}).join("")+"</select>"}
 var spf="";
 function spOf(t){var a=String(t||"").trim().split(/\s+/);if(/^(×|x|X)$/.test(a[0])||/^×/.test(a[0]))return "~";if(a.slice(1).some(function(w){return w==="×"||w==="x"||/^×/.test(w)}))return "~";var e=a[1]||"";if(!/^[a-z][a-z\-]+$/.test(e)||/^(sp|spp|cf|aff|nov)$/.test(e))return "~";return e}
 function speciesFilter(){if(!gf)return "";var B=basePlants().filter(function(p){return p.genus===gf}),cnt={};B.forEach(function(p){var e=spOf(p.taxon);cnt[e]=(cnt[e]||0)+1});
  var L=Object.keys(cnt).filter(function(k){return k!=="~"}).sort();if(cnt["~"])L.push("~");if(spf&&!cnt[spf])spf="";
- return '<div class="row" style="margin-bottom:8px"><select id="spf"><option value="">All species ('+B.length+')</option>'+L.map(function(k){return '<option value="'+esc(k)+'"'+(k===spf?" selected":"")+">"+(k==="~"?"Other (sp., cf., hybrids)":esc(k))+" ("+cnt[k]+")</option>"}).join("")+"</select></div>"}
+ return '<div class="row" style="margin-bottom:8px"><select id="spf"><option value="">'+esc((lang==="ja"?"すべての種":"All species")+nParen([nUnit(L.filter(function(k){return k!=="~"}).length,"s"),nUnit(B.length,"p")]))+'</option>'+L.map(function(k){return '<option value="'+esc(k)+'"'+(k===spf?" selected":"")+">"+esc((k==="~"?(lang==="ja"?"その他(sp.・cf.・交配種)":"Other (sp., cf., hybrids)"):k)+nParen([nUnit(cnt[k],"p")]))+"</option>"}).join("")+"</select></div>"}
 function genusOf(t){var a=String(t||"").trim().split(/\s+/);if(a[0]==="×"||a[0]==="x"||a[0]==="X")a.shift();var g=(a[0]||"").replace(/^×/,"");if(!/^[A-Za-z][A-Za-z\-]*$/.test(g))return "";return g.charAt(0).toUpperCase()+g.slice(1).toLowerCase()}
 function genusHtml(pf,val){return '<div class="muted" style="margin-top:8px">Genus: <b id="'+pf+'_genus_v">'+esc(val||"—")+'</b> (auto)</div>'}
 function taxaList(){var s={};plants.concat(wishes).forEach(function(x){if(x.taxon)s[x.taxon]=1});allGenera().forEach(function(g){s[g]=1});return '<datalist id="dl_taxon">'+Object.keys(s).sort(function(a,b){return a.localeCompare(b)}).map(function(k){return '<option value="'+esc(k)+'">'}).join("")+"</datalist>"}
