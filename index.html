@@ -46,6 +46,7 @@ nav button.on{color:var(--accent);font-weight:700}
 #pv button{background:#222;color:#fff;border-color:#444;font-size:15px;padding:8px 6px}#pv .bar button{flex:1}#pv .pvt button{min-width:52px}#pv button:disabled{opacity:.35}#pv #pv_n{flex:1;text-align:center;font-size:14px;color:#ccc}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none;padding:20px;align-items:center;justify-content:center}
 #ov.on{display:flex}
+#ch{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;display:none;padding:20px;align-items:center;justify-content:center}#ch.on{display:flex}#ch .box{background:var(--bg);border-radius:14px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow-y:auto}#chm{white-space:pre-line;font-size:15px}#chb button{width:100%;margin-top:8px}.mis{color:var(--danger);font-size:13px;font-weight:600}
 #ovm{white-space:pre-line}
 .card.off{opacity:.6}.seg{display:flex;margin:6px 0 10px}.seg button{flex:1;border-radius:0;font-size:15px;min-height:40px;padding:6px 8px}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0;border-left:0}.seg button.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}.ck{display:flex;align-items:center;gap:10px;color:var(--text);font-size:15px;margin:12px 0 0}.ck input{width:22px;height:22px;min-height:0;flex:none;margin:0}button:disabled{opacity:.55}
 .tag.hi{color:var(--danger);border-color:var(--danger)}.seen{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px;background:var(--surface)}.seen .row{margin-top:6px}.sl{padding:8px 0;border-top:1px solid var(--line)}.sl:first-child{border-top:0}.sl a{color:var(--accent);word-break:break-all}
@@ -62,11 +63,12 @@ nav button.on{color:var(--accent);font-weight:700}
 <div id="main"></div>
 <nav id="nav"></nav>
 <div id="ov"><div class="box"><div id="ovm"></div><input id="ovi" style="display:none;margin-top:10px" placeholder="Type DELETE"><div class="row" style="margin-top:14px"><button id="ovc">Cancel</button><button id="ovo" class="p">OK</button></div></div></div>
+<div id="ch"><div class="box"><div id="chm"></div><div id="chb" style="margin-top:10px"></div></div></div>
 <div id="pv"><div class="pvt"><button id="pv_x">Close</button><span id="pv_n"></span><button id="pv_p">‹</button><button id="pv_nx">›</button></div><img id="pv_img" alt=""><div class="bar"><button id="pv_l">◀ Move</button><button id="pv_r">Move ▶</button><button id="pv_f">Set as first</button><button id="pv_d" style="color:#ff9b93">Delete</button></div></div>
 <script>
 (function(){
 var DB,plants=[],lastBackup=null,tab="collection",q="",editing=null,msg="",lang="en",wishes=[],wq="",wgf="",wsort="pri",wedit=null,genera=[],gf="",fns=[],fq="",fmode="plant",fpre="",ftax=null,fedit=null,fdef={},notes=[],nq="",nedit=null,lastFull=null,pending=null,fview=null,csort="name",pview=null,vstack=[],wview=null,nview=null,dirty=0,pdirty=0,quiet=true,mprefix="EQ",sf="growing",xf="";
-var APP_VERSION="1.7.0",APP_DATE="2026-11-29";
+var APP_VERSION="1.8.0",APP_DATE="2026-11-29";
 function touch(n){if(quiet)return;dirty+=(n||1);setMeta("dirty",dirty).catch(function(){})}
 function touchP(n){if(quiet)return;pdirty+=(n||1);setMeta("pdirty",pdirty).catch(function(){})}
 var ST=["Unknown","Confirmed"];
@@ -385,20 +387,38 @@ function bindFnForm(){
  if(!isNew)$("ndel").onclick=async function(){if(await ask("Delete this Field Number?","Delete")){await delFn(fedit);await unlinkFn(fedit);touch();await reload();fedit=null;render()}};
 }
 function putMany(store,list){return req(store,"readwrite",function(t){var s=t.objectStore(store);list.forEach(function(x){s.put(x)})})}
-async function syncPlantFn(p){
+/* Field Numbers are the reference record. Saving a plant never overwrites a filled-in field of an existing record
+   unless the user explicitly chose "Update the record too" (over=true). Empty fields of the record are filled in. */
+function fnFor(p){if(!p.fieldNumber)return null;var k=fnNorm(p.fieldNumber),a=p.fnId&&fns.filter(function(x){return x.id===p.fnId})[0];if(a&&fnNorm(a.fn)===k)return a;return fns.filter(function(x){return fnNorm(x.fn)===k})[0]||null}
+async function syncPlantFn(p,over){
  if(!p.fieldNumber){p.fnId="";return}
- var f=(p.fnId&&fns.filter(function(x){return x.id===p.fnId})[0])||fns.filter(function(x){return fnNorm(x.fn)===fnNorm(p.fieldNumber)})[0];
- var other=fns.filter(function(x){return (!f||x.id!==f.id)&&fnNorm(x.fn)===fnNorm(p.fieldNumber)})[0];
- if(other)f=other;
- f=f?Object.assign({},f):{id:"f"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now()};
- f.fn=p.fieldNumber;f.prefix=fnPrefix(f.fn);
- if(p.taxon){f.taxon=p.taxon;f.genus=p.genus||f.genus||""}
- if(p.locality){f.locality=p.locality;f.status=p.localityStatus||"Unknown"}
- if(!f.status)f.status="Unknown";
- if(p.source)f.source=p.source;
- f.updated=Date.now();
- await saveFn(f);p.fnId=f.id;
- var i=fns.findIndex(function(x){return x.id===f.id});if(i<0)fns.push(f);else fns[i]=f}
+ var old=fnFor(p),f=old?Object.assign({},old):{id:"f"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),fn:p.fieldNumber,prefix:fnPrefix(p.fieldNumber)},ch=!old;
+ function put(k,v){if(v&&(over||!f[k])&&f[k]!==v){f[k]=v;ch=true}}
+ put("taxon",p.taxon);if(p.taxon&&(over||!old||!old.taxon))put("genus",p.genus);
+ if(p.locality&&(over||!f.locality)){var stv=p.localityStatus||"Unknown";if(f.locality!==p.locality||f.status!==stv){f.locality=p.locality;f.status=stv;ch=true}}
+ put("source",p.source);
+ if(!f.status){f.status="Unknown";ch=true}
+ if(ch){f.updated=Date.now();await saveFn(f);var i=fns.findIndex(function(x){return x.id===f.id});if(i<0)fns.push(f);else fns[i]=f}
+ p.fnId=f.id}
+/* Differences between a plant and its Field Number record (only fields the record has filled in). */
+function fnConflicts(p,f){var d=[];if(!f)return d;
+ if(f.taxon&&(p.taxon||"")!==f.taxon)d.push("taxon");
+ if(f.locality&&(p.locality||"")!==f.locality)d.push("locality");
+ if(f.locality&&(p.localityStatus||"Unknown")!==(f.status||"Unknown"))d.push("status");
+ return d}
+function fnFieldName(k){var ja=lang==="ja";return k==="taxon"?(ja?"植物名":"Taxon"):k==="locality"?(ja?"産地":"Locality"):(ja?"産地の確認状況":"Locality status")}
+function fnMisText(d){return (lang==="ja"?"⚠ 記録と違う: ":"⚠ Differs from the record: ")+d.map(fnFieldName).join(lang==="ja"?"、":", ")}
+function choose(text,list){return new Promise(function(res){backBusy=true;
+ $("chm").textContent=text;$("chb").innerHTML=list.map(function(o){return '<button data-k="'+o[0]+'"'+(o[2]?' class="'+o[2]+'"':"")+">"+esc(o[1])+"</button>"}).join("")+'<button data-k="">'+esc(T("Cancel"))+"</button>";
+ $("ch").classList.add("on");
+ $("chb").onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;$("ch").classList.remove("on");$("chb").onclick=null;backBusy=false;res(b.getAttribute("data-k")||null)}})}
+async function askFnConflict(p,f,d){var ja=lang==="ja",B=ja?"(空欄)":"(blank)";
+ function v(k,x){var r=k==="taxon"?x.taxon:k==="locality"?x.locality:T(cst(x===f?x.status:x.localityStatus));return r||B}
+ var t=(ja?"この株の内容が、Field Numbers の "+f.fn+" の記録と違います。":"This plant differs from the Field Numbers record "+f.fn+".")+"\n"+
+  d.map(function(k){return "\n"+fnFieldName(k)+"\n "+(ja?"記録: ":"Record: ")+v(k,f)+"\n "+(ja?"この株: ":"This plant: ")+v(k,p)}).join("\n")+"\n\n"+
+  (ja?"・記録に合わせる: この株を記録の内容に直します\n・この株だけ保存: 記録はそのままです\n・記録も書き換える: "+f.fn+" の記録を、この株の内容に直します"
+     :"• Match the record: change this plant to the record\n• Save this plant only: the record stays as it is\n• Update the record too: change record "+f.fn+" to this plant");
+ return choose(t,[["match",ja?"記録に合わせる":"Match the record","p"],["only",ja?"この株だけ保存":"Save this plant only"],["update",ja?"記録も書き換える":"Update the record too"]])}
 function fnLinked(f){return plants.filter(function(p){return p.fnId===f.id||(!p.fnId&&p.fieldNumber&&fnNorm(p.fieldNumber)===fnNorm(f.fn))})}
 function fnApply(p,f){var q=Object.assign({},p);q.fnId=f.id;q.fieldNumber=f.fn;if(f.taxon){q.taxon=f.taxon;q.genus=f.genus||q.genus}if(f.locality){q.locality=f.locality;q.localityStatus=f.status||"Unknown"}if(f.source)q.source=f.source;return q}
 function fnDiff(p,q){return ["fieldNumber","taxon","locality","localityStatus","source"].some(function(k){return (p[k]||"")!==(q[k]||"")})}
@@ -593,7 +613,7 @@ function fnDetail(){var f=fns.filter(function(x){return x.id===fview})[0];
  var linked=plants.filter(function(p){return p.fnId===f.id||(p.fieldNumber&&fnNorm(p.fieldNumber)===fnNorm(f.fn))}).sort(noCmp);
  return '<div class="muted">'+(f.prefix?esc(f.prefix):"No prefix")+'</div><h1 style="font-size:28px;margin:2px 0 4px">'+esc(f.fn)+'</h1><div style="font-style:italic;font-weight:600;font-size:18px">'+esc(f.taxon)+"</div>"+
   '<div class="box">'+drow("Locality",f.locality,"","pre")+drow("Verification Status",cst(f.status))+drow("Source / Provenance",f.source,"","pre")+drow("Notes",f.notes,"","pre")+"</div>"+
-  (linked.length?'<h2>In Collection</h2><div id="fvlinks">'+linked.map(plantCard).join("")+"</div>":"")+
+  (linked.length?'<h2>In Collection</h2>'+(function(){var n=linked.filter(function(p){return fnConflicts(p,f).length}).length;return n?'<div class="banner">'+esc(lang==="ja"?"記録と内容が違う株が "+n+" 株あります。株を開いて「編集」→「保存」で、記録に合わせることができます。":n+" plant(s) differ from this record. Open a plant, tap Edit, then Save to match it to the record.")+"</div>":""})()+'<div id="fvlinks">'+linked.map(function(p){var d=fnConflicts(p,f);return d.length?plantCard(p).replace(/<\/div>$/,'<div class="mis">'+esc(fnMisText(d))+"</div></div>"):plantCard(p)}).join("")+"</div>":"")+
   '<button class="p" id="fvedit" style="width:100%;margin-top:14px">Edit</button>'+VBACK}
 function bindFnDetail(){
  $("fvedit").onclick=function(){fedit=fview;render();window.scrollTo(0,0)};
@@ -605,6 +625,7 @@ function plantView(){var p=plantById(pview),a=pmap[p.id]||[],st=stOf(p);
  return '<div style="font-size:14px;font-weight:700;color:var(--accent)">'+esc(p.no)+'</div><h1 style="font-style:italic;font-size:24px;margin:2px 0">'+esc(p.taxon)+"</h1>"+(p.genus?'<div class="muted">'+esc(p.genus)+"</div>":"")+
   (a.length?'<div class="pg" id="pvw_grid" style="margin-top:12px">'+a.map(function(r,i){return '<img data-i="'+i+'" src="'+thumbUrl(r)+'" alt="">'}).join("")+"</div>":"")+
   '<div class="box">'+(st!=="growing"?drow("Status",stLabel(st),p.stateDate):"")+drow("Field Number",p.fieldNumber,p.fieldNumber?cst(p.fieldNumberStatus):"")+drow("Locality",p.locality,p.locality?cst(p.localityStatus):"","pre")+drow("Source / Provenance",p.source,"","pre")+drow("Label Name at acquisition",p.labelName)+drow("Acquisition Date",p.acquired)+drow("Notes",p.notes,"","pre")+"</div>"+
+  (function(){var fx=fnFor(p),d=fnConflicts(p,fx);return d.length?'<div class="banner">'+esc((lang==="ja"?"Field Numbers の "+fx.fn+" の記録と違う項目: ":"Differs from Field Numbers record "+fx.fn+": ")+d.map(fnFieldName).join(lang==="ja"?"、":", "))+"</div>":""})()+
   (rn.length?'<h2>Related Notes</h2><div id="pvnotes">'+rn.map(function(n){return '<div class="card" data-nid="'+esc(n.id)+'"><div class="no">'+esc(n.date||"")+'</div><div class="tx" style="font-style:normal">'+esc(noteHead(n))+"</div></div>"}).join("")+"</div>":"")+
   '<div class="box lbl"><div class="dk">Label (front)</div><label class="lchk"><input type="checkbox" id="lbl_no"> Include management no.</label><textarea id="lbl_f" rows="2" wrap="off" readonly></textarea><button class="p" id="lbl_fc" style="width:100%;margin-top:8px">Copy front</button><div class="ok" id="lbl_fok"></div></div>'+
   (String(p.locality||"").trim()?'<div class="box lbl"><div class="dk">Label (back)</div><textarea id="lbl_b" rows="3" wrap="off" readonly></textarea><button class="p" id="lbl_bc" style="width:100%;margin-top:8px">Copy back</button><div class="ok" id="lbl_bok"></div></div>':"")+
@@ -794,7 +815,14 @@ function bindForm(){
   FK.forEach(function(k){p[k]=$("f_"+k).value.trim()});if(!p.fieldNumber)p.fieldNumberStatus="";if(p.state==="growing")p.stateDate="";
   if(!p.taxon){$("err").textContent="Taxon / Plant Name is required.";return}
   p.updated=Date.now();p.genus=await addGenus(genusOf(p.taxon)||p.genus||"");
-  try{await syncPlantFn(p);await savePlant(p,isNew);touch();await reload();editing=null;render()}catch(e){$("err").textContent="Could not save. Please try again."}
+  var fx=fnFor(p),cf=fnConflicts(p,fx),mode="only";
+  if(cf.length){mode=await askFnConflict(p,fx,cf);if(!mode){syncHist();return}}
+  if(mode==="match"){if(fx.taxon)p.taxon=fx.taxon;if(fx.locality){p.locality=fx.locality;p.localityStatus=fx.status||"Unknown"}p.genus=await addGenus(genusOf(p.taxon)||p.genus||"")}
+  try{await syncPlantFn(p,mode==="update");
+   if(mode==="update"){var nf=fnFor(p),oth=fnLinked(nf).filter(function(x){return x.id!==p.id&&fnConflicts(x,nf).length});
+    if(oth.length&&(await ask(lang==="ja"?nf.fn+" を使っている他の"+oth.length+"株も、新しい記録の内容に合わせますか?\n\n「キャンセル」を選ぶと、他の株はそのままです。":"Also update the "+oth.length+" other plant(s) that use "+nf.fn+" to the new record?\n\nChoose Cancel to leave them as they are.","Update")))
+     await putMany("plants",oth.map(function(x){var q=fnApply(x,nf);q.source=x.source;q.updated=Date.now();return q}))}
+   await savePlant(p,isNew);touch();await reload();editing=null;render()}catch(e){$("err").textContent="Could not save. Please try again."}
  };
  if(!isNew)$("del").onclick=async function(){
   if(await ask("Delete this plant and its photos? Its Management Number will not be reused.\n\nTo keep the record instead, change Status to Dead or Given away.","Delete")){var ids=(pmap[editing]||[]).map(function(r){return r.id});await delPlant(editing);await delPhotos(ids);dropUrls(ids);touch();await reload();editing=null;render()}};
