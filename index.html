@@ -57,6 +57,9 @@ nav button.on{color:var(--accent);font-weight:700}
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);margin:-6px -14px 6px;padding:8px 14px}
 .hdr button{min-height:40px;font-size:15px;padding:6px 14px}#topback{font-weight:600}
 #ov .box{background:var(--bg);border-radius:14px;padding:18px;max-width:420px;width:100%}
+.brand{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.03em;padding:8px 0}.brand b{font-weight:600;color:var(--accent)}
+.about{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted);line-height:1.7}.about .an{font-weight:600;color:var(--text)}.about a{color:var(--accent);font-weight:600;text-decoration:none}
+.madew{margin-top:4px;font-size:13px;color:var(--muted)}.madew a{color:var(--accent);text-decoration:none}
 </style>
 </head>
 <body>
@@ -68,7 +71,8 @@ nav button.on{color:var(--accent);font-weight:700}
 <script>
 (function(){
 var DB,plants=[],lastBackup=null,tab="collection",q="",editing=null,msg="",lang="en",wishes=[],wq="",wgf="",wsort="pri",wedit=null,genera=[],gf="",fns=[],fq="",fmode="plant",fpre="",ftax=null,fedit=null,fdef={},notes=[],nq="",nedit=null,lastFull=null,pending=null,fview=null,csort="name",pview=null,vstack=[],wview=null,nview=null,dirty=0,pdirty=0,quiet=true,mprefix="EQ",sf="growing",xf="";
-var APP_VERSION="1.8.1",APP_DATE="2026-11-29";
+var APP_VERSION="1.8.2",APP_DATE="2026-12-10";
+var SITE_URL="https://euphorbiaquest.com/",SITE_LINK=function(src){return SITE_URL+"?utm_source=eq-database&utm_medium=app&utm_content="+src};
 function touch(n){if(quiet)return;dirty+=(n||1);setMeta("dirty",dirty).catch(function(){})}
 function touchP(n){if(quiet)return;pdirty+=(n||1);setMeta("pdirty",pdirty).catch(function(){})}
 var ST=["Unknown","Confirmed"];
@@ -222,6 +226,7 @@ async function importShare(d){
 function recvList(){var r=shById(rview),it=r.items.map(function(x,i){return [x,i]});
  it.sort(function(a,b){return PRK[a[0].priority]-PRK[b[0].priority]||String(a[0].taxon).localeCompare(String(b[0].taxon),"ja",{numeric:true,sensitivity:"base"})});
  return (msg?'<div class="banner">'+esc(msg)+"</div>":"")+'<div class="muted">Received list</div><h1 style="margin:2px 0">'+esc(r.sender)+'</h1><div class="muted">'+esc(T("Plants")+": "+r.items.length+" · "+T("Received on")+": "+shDate(r.received))+"</div>"+
+ '<div class="madew">'+(lang==="ja"?'EQ Database（<a href="'+SITE_LINK("received")+'" target="_blank" rel="noopener">euphorbiaquest.com</a>）で作成':'Made with EQ Database (<a href="'+SITE_LINK("received")+'" target="_blank" rel="noopener">euphorbiaquest.com</a>)')+"</div>"+
  '<div id="ritems" style="margin-top:12px">'+(it.length?it.map(function(p){var x=p[0],i=p[1],pr=x.priority,
    th=x.photos&&x.photos.length?'<img class="th" loading="lazy" src="'+shUrl(r.id,i,0)+'" alt="">':'<div class="th"></div>',
    tg=(pr==="mid"?"":' <span class="tag'+(pr==="high"?" hi":"")+'">'+esc(T(priLabel(pr)))+"</span>")+(inMine(x)?' <span class="tag">'+esc(T("In my Wishlist"))+"</span>":"");
@@ -289,7 +294,7 @@ function bindShareForm(){
      for(var k=0;k<a.length;k++){b.textContent=(lang==="ja"?"写真を準備中 ":"Preparing photos ")+(i+1)+" / "+L.length+"…";
       try{var Li=await loadImg(await getFullBlob(a[k]));try{var j=await toJpeg(Li.im,800,0.75);x.photos.push("data:image/jpeg;base64,"+b64(await readBuf(j.b)));np++}finally{URL.revokeObjectURL(Li.u)}}catch(pe){}}}
     items.push(x)}
-   var data={app:"EuphorbiaQuest Field Database",kind:"wishlist-share",schemaVersion:2,appVersion:APP_VERSION,shareId:sid,sender:name,sentAt:new Date().toISOString(),items:items};
+   var data={app:"EuphorbiaQuest Field Database",madeWith:"EQ Database by EuphorbiaQuest",website:SITE_URL,kind:"wishlist-share",schemaVersion:2,appVersion:APP_VERSION,shareId:sid,sender:name,sentAt:new Date().toISOString(),items:items};
    var fn="eq-wishlist-"+(name.replace(/[\\\/:*?"<>|\s]+/g,"_")||"share")+"-"+today()+".json";
    shPend={blob:new Blob([JSON.stringify(data)],{type:"application/json"}),name:fn,rng:rng,o:o};render();
   }catch(e){b.disabled=false;b.textContent=T("Prepare file");$("err").textContent=T("Could not prepare the file.")}};
@@ -742,7 +747,7 @@ function render(){
  else if(tab==="wishlist"){m.innerHTML=wishView();bindWish()}
  else{m.innerHTML=setView();bindSet();storageInfo()}
  var cb=cancelId();
- m.insertAdjacentHTML("afterbegin",'<div class="hdr">'+(cb?'<button id="topback">← Back</button>':"<span></span>")+'<button id="lang">'+(lang==="ja"?"English":"日本語")+"</button></div>");
+ m.insertAdjacentHTML("afterbegin",'<div class="hdr">'+(cb?'<button id="topback">← Back</button>':'<a class="brand" href="'+SITE_LINK("header")+'" target="_blank" rel="noopener">EQ Database · by <b>EuphorbiaQuest</b></a>')+'<button id="lang">'+(lang==="ja"?"English":"日本語")+"</button></div>");
  if(cb)$("topback").onclick=goBack;
  $("lang").onclick=async function(){lang=lang==="ja"?"en":"ja";try{await setMeta("lang",lang)}catch(e){}render()};
  document.documentElement.lang=lang;applyLang();
@@ -843,7 +848,7 @@ function setView(){
  "<p class='muted'>CSV import only adds plants. It never changes or deletes existing ones.</p><p class='muted'>The first row must be column names: taxon, fieldNumber, locality, source, acquired, notes (or 学名, 産地, 入手先, 入手日, 備考). Rows whose management number already exists are skipped.</p>"+
  "<h2>Management Number</h2><label>Prefix for new numbers</label><div class='row'><input id='mpfx' value='"+esc(mprefix)+"' maxlength='8' autocapitalize='characters' autocorrect='off' spellcheck='false' style='flex:2'><button id='mpfx_save'>Save</button></div><p class='muted'>New plants are numbered like "+esc(mprefix)+"-0001. Existing numbers do not change.</p>"+
  "<h2>Danger Zone</h2><button class='d' id='wipe' style='width:100%'>Delete All Data</button>"+
- "<p class='muted' style='margin-top:20px;text-align:center'>Version "+APP_VERSION+" · "+APP_DATE+"</p>";
+ "<div class='about'><div class='an'>EuphorbiaQuest Field Database</div><div>by EuphorbiaQuest</div><div><a href='"+SITE_LINK("settings")+"' target='_blank' rel='noopener'>euphorbiaquest.com ↗</a></div><div>Version "+APP_VERSION+" · "+APP_DATE+"</div></div>";
 }
 async function storageInfo(){
  try{var s=await navigator.storage.estimate(),p=navigator.storage.persisted?await navigator.storage.persisted():null;
