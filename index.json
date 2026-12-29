@@ -11,6 +11,15 @@
  },
  "articles": [
   {
+   "ja": 882,
+   "ja_slug": "meleuphorbia",
+   "slug": "meleuphorbia-en",
+   "category": "field-guide",
+   "title": "Commonly grown species of series Meleuphorbia",
+   "desc": "An introduction to the 14 euphorbias of series Meleuphorbia, including E. obesa and E. meloformis: their form and distribution, the E. heptagona complex, their sticky seeds, and why common species deserve a fresh look.",
+   "sha256": "cbf188ea68803afb6691ff1e94f9d71be5c6855a998816e536a8023ac39c67c7"
+  },
+  {
    "ja": 561,
    "ja_slug": "wild-collected-plants",
    "slug": "wild-collected-plants-en",
