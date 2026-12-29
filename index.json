@@ -11,6 +11,24 @@
  },
  "articles": [
   {
+   "ja": 1199,
+   "ja_slug": "provenance-and-field-numbers",
+   "slug": "provenance-and-field-numbers-en",
+   "category": "articles",
+   "title": "Provenance and field numbers",
+   "desc": "What do PVB, GM and ISI numbers on a plant label mean? This article explains localities, field numbers and provenance, what a number can and cannot tell you, and how to write labels that pass the information on.",
+   "sha256": "06814d5c2e7c5c063911ec0e108c7cd061975cb60c703e7cac9b82f23df27397"
+  },
+  {
+   "ja": 1197,
+   "ja_slug": "reading-names-and-labels",
+   "slug": "reading-names-and-labels-en",
+   "category": "articles",
+   "title": "How to read names and labels",
+   "desc": "What do subsp., var., cf., aff., × and field numbers mean? This article explains how scientific names are put together and how to read the abbreviations and symbols on plant labels, with examples from Euphorbia.",
+   "sha256": "65993e9cc6c35d5b17f47c6883f6154603353c65e7f424fbc2f43e96f7869901"
+  },
+  {
    "ja": 1018,
    "ja_slug": "euphorbia-flowers",
    "slug": "euphorbia-flowers-en",
