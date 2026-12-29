@@ -1,0 +1,59 @@
+{
+ "categories": {
+  "field-guide": {
+   "name": "Field Guide",
+   "ja": "zukan"
+  },
+  "articles": {
+   "name": "Articles",
+   "ja": "blog"
+  }
+ },
+ "articles": [
+  {
+   "ja": 1018,
+   "ja_slug": "euphorbia-flowers",
+   "slug": "euphorbia-flowers-en",
+   "category": "articles",
+   "title": "The flowers of Euphorbia",
+   "desc": "What looks like a euphorbia flower is a structure called a cyathium. This article explains its female and male flowers, how self-pollination is avoided, the shape of the glands, and how to pollinate plants by hand in cultivation.",
+   "sha256": "df1a538c83614878a03d5ad68781f0dd31e7119a3511c87b1f0b6743da1e4d66"
+  },
+  {
+   "ja": 1411,
+   "ja_slug": "euphorbia-ammak",
+   "slug": "euphorbia-ammak-en",
+   "category": "field-guide",
+   "title": "Euphorbia ammak",
+   "desc": "Euphorbia ammak is a tree-like species from the mountains of the southwestern Arabian Peninsula. This page covers the origin of its name, its angles and spines, the climate of its habitat in Yemen, the naming of the variegated form, and cultivation.",
+   "sha256": "5a203e2d82ac6e34399e2920fc0ecdc0a4570f03dad94507f7c01e3e128396dd"
+  },
+  {
+   "ja": 48,
+   "ja_slug": "euphorbia-braunsii",
+   "slug": "euphorbia-braunsii-en",
+   "category": "field-guide",
+   "title": "Euphorbia braunsii",
+   "desc": "Euphorbia braunsii grows from the Cape provinces of South Africa to Namibia. This page covers how E. rudis came to be included in it, its distribution, the climate of its habitat, and cultivation.",
+   "sha256": "af7c5d255efd982ee8e0dddf141f33bdfceddc49e4d8bc6460c63f0291438830"
+  },
+  {
+   "ja": 1416,
+   "ja_slug": "euphorbia-pentops",
+   "slug": "euphorbia-pentops-en",
+   "category": "field-guide",
+   "title": "Euphorbia pentops",
+   "desc": "Euphorbia pentops is a medusoid species from Namaqualand, South Africa. This page covers the origin of its name, “five eyes”, its form, how it differs from Euphorbia braunsii, and the climate of its habitat, with photographs of its flowers and fruit.",
+   "sha256": "2e2d0ed0abc5f37b547ba0a00377d4140627d19a8331ddc816712beb94c75238"
+  },
+  {
+   "ja": 1418,
+   "ja_slug": "euphorbia-spiralis",
+   "slug": "euphorbia-spiralis-en",
+   "category": "field-guide",
+   "title": "Euphorbia spiralis",
+   "desc": "Euphorbia spiralis is a spiny succulent found only on the Yemeni island of Socotra. This page covers the twist in the branches that gave it its name, its flowers and fruit, and the climate of its habitat, with photographs of plants in cultivation and in the wild.",
+   "sha256": "9e3b096a689f0fc3bc6ae68fb0448251934ef97a105fc6240437b678e830dff4"
+  }
+ ]
+}
