@@ -4,7 +4,13 @@ def P(t): return f'<!-- wp:paragraph -->\n<p>{t}</p>\n<!-- /wp:paragraph -->'
 def H(t): return f'<!-- wp:heading -->\n<h2 class="wp-block-heading">{t}</h2>\n<!-- /wp:heading -->'
 def UL(items):
     return '<!-- wp:list -->\n<ul class="wp-block-list">'+'\n\n'.join(f'<!-- wp:list-item -->\n<li>{i}</li>\n<!-- /wp:list-item -->' for i in items)+'</ul>\n<!-- /wp:list -->'
+def OL(items): return UL(items).replace('<!-- wp:list -->\n<ul class','<!-- wp:list {"ordered":true} -->\n<ol class').replace('</ul>\n<!-- /wp:list -->','</ol>\n<!-- /wp:list -->')
+def TABLE(head,rows):
+    return '<!-- wp:table {"hasFixedLayout":false} -->\n<figure class="wp-block-table"><table><thead><tr>'+''.join(f'<th>{x}</th>' for x in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{x}</td>' for x in r)+'</tr>' for r in rows)+'</tbody></table></figure>\n<!-- /wp:table -->'
+def COLS(*x): return '<!-- wp:columns -->\n<div class="wp-block-columns">'+'\n\n'.join(f'<!-- wp:column -->\n<div class="wp-block-column">{i}</div>\n<!-- /wp:column -->' for i in x)+'</div>\n<!-- /wp:columns -->'
 class Src:
+    def PIC(s,i,alt,cap,size='large'):
+        return f'<!-- wp:image {{"id":{i},"sizeSlug":"{size}","linkDestination":"none"}} -->\n<figure class="wp-block-image size-{size}"><img src="{s.src(i)}" alt="{alt}" class="wp-image-{i}"/><figcaption class="wp-element-caption">{cap}</figcaption></figure>\n<!-- /wp:image -->'
     def __init__(s,n): s.b=open(n+'.body').read().split('<!--[googlesitekit')[0]; s.used=set()
     def src(s,i):
         m=re.search(r'src="([^"]*)" alt="[^"]*" class="wp-image-%d"'%i,s.b); s.used.add(i); return m[1]

@@ -11,6 +11,33 @@
  },
  "articles": [
   {
+   "ja": 561,
+   "ja_slug": "wild-collected-plants",
+   "slug": "wild-collected-plants-en",
+   "category": "articles",
+   "title": "On wild-collected plants",
+   "desc": "Many of the wild South African succulents sold in Japan are said to have been poached. This article looks at the background to illegal collecting and smuggling, answers the arguments made in its defence, and asks what enthusiasts can do.",
+   "sha256": "e999d17ffc5d7fe46d2796d53f80ef84ad9e0e50513e226f8861832d1591e374"
+  },
+  {
+   "ja": 1121,
+   "ja_slug": "genus-euphorbia",
+   "slug": "genus-euphorbia-en",
+   "category": "articles",
+   "title": "The genus Euphorbia",
+   "desc": "Euphorbia is a giant genus of about 2,000 species, from small weeds to trees and succulents that look just like cacti. This article gives an overview of its classification, form and distribution, and of its irritant sap.",
+   "sha256": "80c8cbefd413addc9119c54fd62b47600424c691b689d3aabfe1e42e38f48581"
+  },
+  {
+   "ja": 1203,
+   "ja_slug": "cites",
+   "slug": "cites-en",
+   "category": "articles",
+   "title": "CITES and Euphorbia",
+   "desc": "Almost all succulent euphorbias are covered by CITES. This article explains the Appendices, whether seeds are covered, source codes, and the procedures for import and domestic trade in Japan, and how they relate to provenance.",
+   "sha256": "c69d013a6e7cac049c69caf5cb439513ea82db5759b8c14098fc51e305b4d9bd"
+  },
+  {
    "ja": 1199,
    "ja_slug": "provenance-and-field-numbers",
    "slug": "provenance-and-field-numbers-en",
