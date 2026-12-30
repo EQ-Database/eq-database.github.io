@@ -11,6 +11,15 @@
  },
  "articles": [
   {
+   "ja": 391,
+   "ja_slug": "euphorbia-obesa-subsp-obesa",
+   "slug": "euphorbia-obesa-subsp-obesa-en",
+   "category": "field-guide",
+   "title": "Euphorbia obesa subsp. obesa",
+   "desc": "Euphorbia obesa is a round, spineless species from the Eastern Cape, South Africa. This page covers the origin of its name, how it differs from subsp. symmetrica, the climate of its habitat, the problem of wild plants, and cultivation.",
+   "sha256": "0bd77b9e136fb21af6588c2cb203a12856a2a8c10e6daf77e0f5af390534bf0e"
+  },
+  {
    "ja": 882,
    "ja_slug": "meleuphorbia",
    "slug": "meleuphorbia-en",
