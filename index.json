@@ -11,6 +11,42 @@
  },
  "articles": [
   {
+   "ja": 2877,
+   "ja_slug": "euphorbia-multiclava",
+   "slug": "euphorbia-multiclava-en",
+   "category": "field-guide",
+   "title": "Euphorbia multiclava",
+   "desc": "Euphorbia multiclava grows around Erigavo in northern Somalia. Its branch tips fork again and again, forming a plant of many club-shaped branches. This page covers specimen label records, its form, the climate of its habitat, and cultivation.",
+   "sha256": "b098afb406b264b4b626b16ba88b201ecfe89b9a6af3cbf448a03877219a2bc6"
+  },
+  {
+   "ja": 967,
+   "ja_slug": "euphorbia-piscidermis",
+   "slug": "euphorbia-piscidermis-en",
+   "category": "field-guide",
+   "title": "Euphorbia piscidermis",
+   "desc": "Euphorbia piscidermis, its stem covered in tubercles like fish scales, grows in the Ogaden region of eastern Ethiopia. This page covers the origin of its name, its unique form, its very limited habitat, and cultivation.",
+   "sha256": "7d8452870e845b82cab23eacf941a5f08d2ed88167f2a4c1c5188a8062100d78"
+  },
+  {
+   "ja": 556,
+   "ja_slug": "euphorbia-cuneata-var-pumilans",
+   "slug": "euphorbia-cuneata-var-pumilans-en",
+   "category": "field-guide",
+   "title": "Euphorbia cuneata var. pumilans",
+   "desc": "Euphorbia cuneata is a widespread and highly variable species. Focusing on var. pumilans, this page covers the features and distribution of each subspecies and variety, and a history that begins with a specimen collected by Forsskål.",
+   "sha256": "7001e96efac8546e07646832912470f37b143dfa3b33ccf7dd389856dc16dba2"
+  },
+  {
+   "ja": 936,
+   "ja_slug": "price-and-value",
+   "slug": "price-and-value-en",
+   "category": "articles",
+   "title": "On the price and value of plants",
+   "desc": "Pricing has always troubled me when I sell plants at events. Faced with rare species being sold in huge numbers, this essay considers the price and value of plants, and the background that each one carries.",
+   "sha256": "c38f094d3614709ce4760ef2a851093aedde0473902bf36628a0b06f676e36a5"
+  },
+  {
    "ja": 1145,
    "ja_slug": "euphorbia-erigavensis",
    "slug": "euphorbia-erigavensis-en",
