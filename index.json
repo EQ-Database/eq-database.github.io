@@ -11,6 +11,69 @@
  },
  "articles": [
   {
+   "ja": 1145,
+   "ja_slug": "euphorbia-erigavensis",
+   "slug": "euphorbia-erigavensis-en",
+   "category": "field-guide",
+   "title": "Euphorbia erigavensis",
+   "desc": "Euphorbia erigavensis is a spiny species from around Erigavo in northern Somalia, described in 1992. This page covers its characteristics, a comparison with its relative E. triaculeata, its habitat and climate, and cultivation.",
+   "sha256": "ba262b010e908fe561b3d141e2da6ee1638603d6203c7ca63f45db59895d8a08"
+  },
+  {
+   "ja": 925,
+   "ja_slug": "euphorbia-brevirama",
+   "slug": "euphorbia-brevirama-en",
+   "category": "field-guide",
+   "title": "Euphorbia brevirama?",
+   "desc": "Are the plants sold as “brevirama” really Euphorbia brevirama? This page looks at the history of the species from its collection in 1912 to its rediscovery, its characteristics, and the identity of the plants in circulation.",
+   "sha256": "2eb62ddda83765208b243c35ec6c7697792be51d29af0ae4edfa687e8bc60219"
+  },
+  {
+   "ja": 872,
+   "ja_slug": "euphorbia-gymnocalycioides",
+   "slug": "euphorbia-gymnocalycioides-en",
+   "category": "field-guide",
+   "title": "Euphorbia gymnocalycioides",
+   "desc": "Euphorbia gymnocalycioides is an Ethiopian species that looks like a Gymnocalycium cactus. This page follows its story from discovery in 1893 to rediscovery and description, looks at its situation in the wild, and describes how to grow it.",
+   "sha256": "bbd8ad7ca695d73f15ada7b330b97c78fe98a28b5ff2febaba0eabdcdad42081"
+  },
+  {
+   "ja": 550,
+   "ja_slug": "euphorbia-fruticosa",
+   "slug": "euphorbia-fruticosa-en",
+   "category": "field-guide",
+   "title": "Euphorbia fruticosa",
+   "desc": "Euphorbia fruticosa grows in the dry regions of the south-western Arabian Peninsula and was named by Peter Forsskål. This page covers the original description, the habitat and variable form of the species, its easy cultivation, and the story of its author.",
+   "sha256": "55b8ec4ffd1aa5379950dd8614818635acd297758c03a343e33385af660ab0f5"
+  },
+  {
+   "ja": 459,
+   "ja_slug": "euphorbia-cap-saintemariensis",
+   "slug": "euphorbia-cap-saintemariensis-en",
+   "category": "field-guide",
+   "title": "Euphorbia cap-saintemariensis",
+   "desc": "Euphorbia cap-saintemariensis is a critically endangered species that grows only on a tiny limestone plateau at the southernmost tip of Madagascar. This page covers its habitat and status, and how to grow plants that look as they do in the wild.",
+   "sha256": "a95c6ded3c21410b376ad02629a4572628a44eaba2a7bcc494129c9ffa1dab0e"
+  },
+  {
+   "ja": 1424,
+   "ja_slug": "carter-866",
+   "slug": "carter-866-en",
+   "category": "articles",
+   "title": "Tracing “Carter 866”",
+   "desc": "The label of my Euphorbia leontopoda carries the number “Carter 866”, but searching for it found nothing. This is the record of how I used specimen databases to trace it back to a day in Somalia in 1981.",
+   "sha256": "af758cce16c1009b2d1bd989df493cb87e93cfdbc4a9e1d40934f80cca37ced4"
+  },
+  {
+   "ja": 993,
+   "ja_slug": "overlooked-common-species",
+   "slug": "overlooked-common-species-en",
+   "category": "articles",
+   "title": "The common species we overlook",
+   "desc": "While rare species attract all the attention, common species are being overlooked. This essay considers the value of plants that have been grown and chosen again and again over many years, and their role as the foundation of the hobby.",
+   "sha256": "35ae6bf42836b41058543c83e837045c07080796cffcf8ee1c0a778266f83083"
+  },
+  {
    "ja": 1204,
    "ja_slug": "finding-literature",
    "slug": "finding-literature-en",
