@@ -1,0 +1,41 @@
+from lib import *
+s=Src('multiceps'); POPUP(s)
+N='<em>Euphorbia multiceps</em>'; T='subsp. <i>tanquana</i>'
+B=[
+P(N+' <small>A.Berger</small><br>Origin: South Africa (Cape provinces)'),
+P('The epithet combines “multi-” (many) and “-ceps” (head). It means something like “with many heads”, and describes the plant well.'),
+H('Description'),
+UL(['A conical growth form, rare even in the plant kingdom as a whole','Sterile peduncles (flower stalks that did not set fruit) harden into sharp spines','Cyathia (clusters of tiny flowers that each look like a single flower) form all over the sides of the plant']),
+P('With these features, <em>E. multiceps</em> is unlikely to be confused with any other species.'),
+s.WPIC(317,'Two conical plants of Euphorbia multiceps GM437 in pots',N+' GM437 (cultivated plants)<br>The unusual conical growth form',400),
+H('Distribution and habitat'),
+P('Observations on iNaturalist show that the species is widespread in the winter-rainfall region of South Africa, from midway between Calitzdorp and Ladismith in the south to the neighbourhood of Springbok in the north.<br>With such a wide distribution, it also seems to vary a good deal from place to place. Some populations are apparently gigantic, with plants reaching 1 m in height.<br>It grows on stony flats, most often among scattered shrubs, and young plants grow in the shelter of the shrubs.'),
+s.INAT(363,121380791,'ashmann',NC,'Euphorbia multiceps in habitat',N,399).replace('size-large','size-full').replace('"sizeSlug":"large"','"sizeSlug":"full"'),
+H('Climate of the habitat'),
+P('I looked at the recorded localities on a map and in climate data. The map shows 82 iNaturalist observations and specimens that have coordinates. They are centred on the Tankwa Karoo and the area around Laingsburg and Matjiesfontein, and reach the neighbourhood of Barrydale in the south, and Kamieskroon and the country north of Loeriesfontein in the north.'),
+s.CHART([
+('ムルチセプスの記録地点の地図','Map of the recorded localities of Euphorbia multiceps'),
+('記録地点（iNaturalist 70件・標本 11件）','Recorded localities (70 iNaturalist observations, 11 specimens)'),('白抜きは位置が粗い標本（1件）','White: specimen with an approximate position (1)'),
+('点をクリックすると記録の詳細が出ます。＋／−で拡大・縮小。記録：GBIF（標本）と iNaturalist（研究用グレード）、2026年12月取得。緯度経度のある82件を載せています（亜種 <i>tanquana</i> の名前の記録、iNaturalist で位置がぼかされた観察、栽培株、同じ標本の重複は除外。亜種名のない記録には、タンクワ・カルーに分布する亜種 <i>tanquana</i> が混じっている可能性があります）。地図：OpenFreeMap'+OFM,
+ CLICK+'Records: GBIF (specimens) and iNaturalist (research grade), retrieved December 2026. The map shows the 82 records with coordinates. Records under the name '+T+', observations with obscured positions on iNaturalist, cultivated plants, and duplicates of the same specimen are left out. Records without a subspecies name may include '+T+', which grows in the Tankwa Karoo. '+AREA),
+('月別降水量・Laingsburg 周辺','Monthly rainfall, around Laingsburg'),('年180mm・53%が4〜9月','180 mm a year, 53% of it in April–September'),
+('月別の最高・最低気温・Laingsburg 周辺',TT+'around Laingsburg'),('最高 33℃（2月）／最低 3℃（7月）','Highest maximum 33°C (February), lowest minimum 3°C (July)'),
+('濃い棒は4〜9月（南半球の冬）。気温は月平均の最高・最低で、点に触れると値が出ます。WorldClim 2.1（1970〜2000年の平年値、約4.5km格子、Fick &amp; Hijmans 2017）を、Laingsburg の町から約12km以内にある記録3地点（iNaturalist）の格子で読み取り、平均しました。記録の多い西のタンクワ・カルーには亜種 <i>tanquana</i> も分布するため、気候は Laingsburg 周辺の値で示しています。地図の記録地点ごとに見ると、年間降水量は約150〜340mmで、4〜9月の割合は西のタンクワ・カルー側ほど高く（約7割）、東の Laingsburg 付近では約5割です。月平均の値なので、実際の冷え込みはこれより厳しくなります。',
+ 'Dark bars mark April–September, winter in the Southern Hemisphere. '+TIP+'Values are averages of the grid cells at three recorded localities (iNaturalist) within about 12 km of the town of Laingsburg, from '+WCT+'. There are many records from the Tankwa Karoo in the west, but '+T+' also grows there, so the climate shown is that of the Laingsburg area. At the individual localities on the map, annual rainfall is about 150–340 mm. The share that falls in April–September rises towards the Tankwa Karoo in the west (about 70%), and is about half near Laingsburg in the east. '+COLD),
+]),
+P('Annual rainfall around Laingsburg is low, about 180 mm. A little rain falls throughout the year, with somewhat more in March and April. In summer the average maximum is 32–33°C, and in July, in winter, the average minimum falls to about 3°C.'),
+H('Cultivation'),
+P('<em>E. multiceps</em> is known as a difficult species, and it is said to be very hard to keep alive for long. Rikus van Veldhuisen seems to put this down to its irregular growth rhythm.<br>Although it lives in the winter-rainfall region, it is not regarded as a true winter grower, and autumn is given as its main growing season.'),
+P('In the climate of Japan it starts into growth from October or November and flowers around February. It is reluctant to flower in cultivation, however, and propagating it takes patience.'),
+P('In summer it is safer to keep it almost dry, but wetting the plant itself is an effective way to cool it (always in the evening).<br>The species likes strong light, but it does not cope well with hot, humid summers, and this is what makes it difficult. In summer you need to find ways to keep the temperature of the plant down.<br>Light and moving air are important for growing any <em>Euphorbia</em>, and with <em>E. multiceps</em> it is essential to follow these basics thoroughly. By moving air I do not mean blowing a fan straight at the plant, but keeping the air moving at all times so that it never stagnates. Of course, cooling the plant with a direct flow of air from a fan is effective too.'),
+P('I estimate that it grows best at around 15–20°C. It is fairly tolerant of cold. In the Kanto region (around Tokyo) and further south, I think it could overwinter even in an unheated greenhouse with an inner lining, but to be safe I would not let it go below 2–3°C.'),
+P('Growing indoors under LED lights costs more in electricity, but it makes temperature and light easy to control. It has made many species of <em>Monsonia</em> easy to grow, and it may do the same for this one.'),
+COLS(s.PIC(356,'Fruit of Euphorbia multiceps GM437',N+' GM437 (cultivated plant)<br>Once it flowers, it sets seed easily. It can also be self-pollinated, though the success rate is low.'),
+ s.PIC(339,'Cyathia of Euphorbia multiceps GM437',N+' GM437 (cultivated plant)')),
+H('Related articles'),
+UL([ja('/blog/euphorbia-flowers/','The flowers of <em>Euphorbia</em>')+' (in Japanese): the structure of the cyathium, and pollination by hand',
+ja('/blog/provenance-and-field-numbers/','Provenance and field numbers')+' (in Japanese): how to read field numbers and provenance']),
+H('References'),
+UL(['Rikus van Veldhuisen. (2008). <em>Euphorbia World</em> 4(2). pp. 20–26.',BRU+'368–376.',WDS+'459–467.',POWO('Euphorbia multiceps','A.Berger','February 28, 2025','https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:347417-1')]),
+]
+META=dict(ja=305,ja_slug='euphorbia-multiceps-subsp-multiceps',category='field-guide',title='Euphorbia multiceps subsp. multiceps',slug='euphorbia-multiceps-subsp-multiceps-en',desc='Euphorbia multiceps comes from the winter-rainfall region of South Africa. It grows in a cone, and its old flower stalks harden into spines. This page covers why it is considered difficult, and how to grow it in step with its growth rhythm.')

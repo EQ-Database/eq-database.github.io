@@ -46,3 +46,33 @@ WC='Fick, S.E. &amp; Hijmans, R.J. (2017). WorldClim 2: new 1-km spatial resolut
 CC=ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')
 NC=('https://creativecommons.org/licenses/by-nc/4.0/','CC BY-NC 4.0')
 AREA='Map: OpenFreeMap (© OpenMapTiles, © OpenStreetMap contributors).'
+
+def POPUP(s):
+    """地図の吹き出し（標本・iNaturalist の記録）の決まった文を英語にする。記事だけの文は CHART に書く"""
+    b=s.b
+    for a,c in [('位置は約25km四方の区画の中心として記録されたもの（2件とも同じ区画）','Position recorded as the centre of a square about 25 km across (both in the same square)'),
+     ('位置は約25km四方の区画の中心として記録されたもの','Position recorded as the centre of a square about 25 km across'),
+     ('位置は約25km四方の区画（四角の範囲）のどこか','Somewhere within the square shown, about 25 km across'),
+     ('位置は所蔵機関が保護のため約10km単位に丸めたもの','Position rounded to about 10 km by the holding institution to protect the plants'),
+     ('プレトリア国立植物標本館（PRE）','National Herbarium, Pretoria (PRE)'),('南アフリカ国立植物園標本館（NBG）','Compton Herbarium, Cape Town (NBG)'),
+     ('キュー植物園（K）','Royal Botanic Gardens, Kew (K)'),('ロンドン自然史博物館（BM）','Natural History Museum, London (BM)'),('ミズーリ植物園（MO）','Missouri Botanical Garden (MO)'),
+     ('ケニア国立植物標本館（EA）','East African Herbarium, Nairobi (EA)'),('スウェーデン自然史博物館（S）','Swedish Museum of Natural History (S)'),('パリ国立自然史博物館（P）','Muséum national d’Histoire naturelle, Paris (P)'),
+     ('（所蔵機関の記載なし）','(holding institution not stated)'),('日付なし','no date')]: b=b.replace(a,c)
+    b=re.sub(r'標本 ([^<（]*?)ほか ',r'標本 \1et al. ',b)
+    b=re.sub(r'iNaturalist の観察（([\d-]+|no date)、([^）]*)）',r'iNaturalist observation (\1, \2)',b)
+    b=re.sub(r'標本 ([A-Z][^（<]*?)\s*（([^）]*)）(?=<br>)',r'Specimen \1 (\2)',b)
+    b=re.sub(r'ラベル「([^」]*)」',r'Label: “\1”',b)
+    s.b=b
+def BARE(s,i,alt,w=None,size='large'):
+    """説明文のない写真"""
+    a=f'"width":"{w}px","height":"auto",' if w else ''
+    return f'<!-- wp:image {{"id":{i},{a}"sizeSlug":"{size}","linkDestination":"none"}} -->\n<figure class="wp-block-image size-{size}{" is-resized" if w else ""}"><img src="{s.src(i)}" alt="{alt}" class="wp-image-{i}"'+(f' style="width:{w}px;height:auto"' if w else '')+'/></figure>\n<!-- /wp:image -->'
+OFM='（© OpenMapTiles、© OpenStreetMap contributors）。'
+CLICK='Click a point to see details of the record. Use +/− to zoom. '
+TT='Average monthly maximum and minimum temperatures, '
+TIP='Temperatures are monthly average maximums and minimums; touch a point to see its value. '
+WCT='WorldClim 2.1 (1970–2000 normals, grid of about 4.5 km; Fick &amp; Hijmans 2017)'
+COLD='Because these are monthly averages, the actual cold is more severe.'
+def POWO(sp,auth,date,u): return f'Royal Botanic Gardens, Kew. (n.d.). <em>{sp}</em> {auth}. Plants of the World Online. Retrieved {date}, from '+ext(u,u)
+WDS='White, A., Dyer, R.A. &amp; Sloane, B.L. (1941). <em>The Succulent Euphorbieae (Southern Africa)</em>. pp. '
+BRU='Bruyns, P.V. (2022). <em>Euphorbia in Southern Africa</em>. pp. '

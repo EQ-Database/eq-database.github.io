@@ -11,6 +11,69 @@
  },
  "articles": [
   {
+   "ja": 2281,
+   "ja_slug": "type-specimens",
+   "slug": "type-specimens-en",
+   "category": "articles",
+   "title": "What is a type specimen?",
+   "desc": "What do holo., iso., lecto. and neo. mean in botanical papers? This article explains holotypes, isotypes, lectotypes, neotypes and other terms for type specimens, using Euphorbia obesa, E. multiceps and E. meloformis as examples.",
+   "sha256": "773e7c0c5aa5d72d928e00212f904a22b0b6eb1de1808a35e11d72e30aa7c02e"
+  },
+  {
+   "ja": 844,
+   "ja_slug": "euphorbia-fusca",
+   "slug": "euphorbia-fusca-en",
+   "category": "field-guide",
+   "title": "Euphorbia fusca",
+   "desc": "Euphorbia fusca is a large medusoid species, now treated as a synonym of E. crassipes. This page covers the debate over its classification, how it differs from similar species, the climate of its habitat, and cultivation.",
+   "sha256": "a48c8a08d13e9a53a7e43bbd30cb484d4fad92b57683ac6dccd859a2d79541fd"
+  },
+  {
+   "ja": 595,
+   "ja_slug": "euphorbia-razafindratsirae",
+   "slug": "euphorbia-razafindratsirae-en",
+   "category": "field-guide",
+   "title": "Euphorbia razafindratsirae",
+   "desc": "Euphorbia razafindratsirae is a relative of the crown of thorns from southwestern Madagascar. This page covers the person it is named after, how its hairy leaves help to identify it, growing a tuberous root from seed, and cultivation.",
+   "sha256": "fd280dacc340e781236fc2ccfdd838fd7da828f47c6fbcd45ad005b861b89dde"
+  },
+  {
+   "ja": 490,
+   "ja_slug": "euphorbia-louwii",
+   "slug": "euphorbia-louwii-en",
+   "category": "field-guide",
+   "title": "Euphorbia louwii",
+   "desc": "Euphorbia louwii is a spiny species known only from the northern end of the Waterberg range in northern South Africa. This page covers its name, distribution and habitat, its five spines and other features, and cultivation.",
+   "sha256": "3600ac85dc5e56689b863a7f44e55fa0872c9dbb3880d322e791a35bb6863679"
+  },
+  {
+   "ja": 432,
+   "ja_slug": "euphorbia-furcata",
+   "slug": "euphorbia-furcata-en",
+   "category": "field-guide",
+   "title": "Euphorbia furcata",
+   "desc": "Euphorbia furcata grows from Kenya to Tanzania and is named after its forked spines. This page covers its form, the climate of its habitat, and how to grow it, including tubers from cuttings and its tolerance of cold.",
+   "sha256": "1e9819ec79806ffe56f44098f52fcef09086e05ea40221da4239814da0dfb793"
+  },
+  {
+   "ja": 305,
+   "ja_slug": "euphorbia-multiceps-subsp-multiceps",
+   "slug": "euphorbia-multiceps-subsp-multiceps-en",
+   "category": "field-guide",
+   "title": "Euphorbia multiceps subsp. multiceps",
+   "desc": "Euphorbia multiceps comes from the winter-rainfall region of South Africa. It grows in a cone, and its old flower stalks harden into spines. This page covers why it is considered difficult, and how to grow it in step with its growth rhythm.",
+   "sha256": "6e4c2b189f9d146ff1efcec4c8cab1686b0092afba0dfd50bd9a063b11685eab"
+  },
+  {
+   "ja": 80,
+   "ja_slug": "euphorbia-cumulata",
+   "slug": "euphorbia-cumulata-en",
+   "category": "field-guide",
+   "title": "Euphorbia cumulata",
+   "desc": "Euphorbia cumulata comes from a small dry area near Grahamstown, South Africa, and is remarkable for forming clumps by underground stems. This page covers its discovery, its form, plants in cultivation, and the climate of its habitat.",
+   "sha256": "5a2ad82cde510f921d62b181aefb4daa259261a09907497cda8835e9ac427064"
+  },
+  {
    "ja": 2877,
    "ja_slug": "euphorbia-multiclava",
    "slug": "euphorbia-multiclava-en",

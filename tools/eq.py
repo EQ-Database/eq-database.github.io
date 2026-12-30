@@ -34,6 +34,8 @@ def build(n):
     h, b, bad = '\n\n'.join(m.B), body(n), []
     noscript = lambda t: re.sub(r'<script>.*?</script>', '', t, flags=re.S)
     links = lambda t: set(F(r'href="([^"]+)"', noscript(t)))
+    for i in m.META.get('drop', []):  # 持ち主の了承を得て英語版に載せない写真
+        b = re.sub(r'<figure[^>]*>(?:(?!</figure>).)*wp-image-%d"(?:(?!</figure>).)*</figure>' % i, '', b, flags=re.S)
     if F(r'wp-image-(\d+)', b) != F(r'wp-image-(\d+)', h): bad.append('写真の番号か順番が違う')
     if F(r'<img[^>]* src="([^"]+)"', b) != F(r'<img[^>]* src="([^"]+)"', h): bad.append('写真のURLが違う')
     left = set(F(r'[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]+', h))
