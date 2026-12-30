@@ -1,0 +1,40 @@
+from lib import *
+s=Src('dhofarensis')
+D='<em>Euphorbia dhofarensis</em>'; ST='silversea_starsong'
+B=[
+P(D+' <small>S.Carter</small><br>Origin: Oman'),
+P('This species was described by Susan Carter in 1992.<br>The epithet refers to the Dhofar region of Oman, where it grows.'),
+COLS(s.INAT(482,259199501,ST,NC,'Euphorbia dhofarensis forming a low, dense bush among rocks',D),s.INAT(483,259199501,ST,NC,'Grey-green branches of Euphorbia dhofarensis against a rock face',D)),
+H('Description and habitat'),
+P('This species forms a hemispherical bush up to 50 cm tall. The stems are cylindrical and grey-green, with reddish cyathia (clusters of tiny flowers that each look like a single flower) at their tips.<br>It is restricted to the Dhofar region, where it is found in stony wadis (dry watercourses) and on rocky slopes. Specimens have been recorded at elevations of 50–650 m, and the iNaturalist observations are from about 800–1,000 m. It grows together with species of <em>Commiphora</em> and with <em>Dracaena serrulata</em>.'),
+COLS(s.INAT(479,199377161,'karlos69',NC,'A rounded plant of Euphorbia dhofarensis growing from a crack in the rock',D),s.INAT(480,199377161,'karlos69',NC,'Close-up of the branches of Euphorbia dhofarensis',D)),
+H('Climate of the habitat'),
+P('I looked at the recorded localities on a map and in climate data. Few records have coordinates: four iNaturalist observations from the mountains west of Salalah, and one specimen, collected at Al Ayun in 1977 and kept at the Royal Botanic Gardens, Kew.'),
+s.CHART([
+('ドーファレンシスの記録地点の地図','Map of the recorded localities of Euphorbia dhofarensis'),
+('記録地点（iNaturalist 4件・標本 1件）','Recorded localities (4 iNaturalist observations, 1 specimen)'),
+('点をクリックすると記録の詳細が出ます。＋／−で拡大・縮小。記録：GBIF（標本）と iNaturalist（研究用グレード）、2026年12月取得。緯度経度のある5件を、自生地を守るため位置を約10km単位に丸めて載せています（位置の記載のない標本、GenBank の遺伝子データは除外）。地図：OpenFreeMap（© OpenMapTiles、© OpenStreetMap contributors）。',
+ 'Click a point to see details of the record. Use +/− to zoom. Records: GBIF (specimens) and iNaturalist (research grade), retrieved December 2026. The five records with coordinates are shown, with positions rounded to about 10 km to protect the habitat (specimens without a position and GenBank sequence data are left out). '+AREA),
+('月別降水量・','Monthly rainfall, '),('月別の最高・最低気温・','Average monthly maximum and minimum temperatures, '),('ドファール地方（記録のある3格子）','Dhofar (3 grid cells with records)'),
+('年156mm・48%が6〜9月','156 mm a year, 48% of it in June–September'),('最高 33℃（6月）／最低 12℃（1月）','Highest maximum 33°C (June), lowest minimum 12°C (January)'),
+('濃い棒は6〜9月（南西モンスーンの時期）。気温は月平均の最高・最低で、点に触れると値が出ます。WorldClim 2.1（1970〜2000年の平年値、約4.5km格子、Fick &amp; Hijmans 2017）を、記録のある3格子で読み取り、平均しました。記録が少ないので参考値です。記録地点の標高は約800〜1000mです（格子の標高も約760〜1040m）。また、夏のモンスーン期に山の斜面を包む霧の水分は、降水量の数字には入っていません。',
+ 'Dark bars mark June–September, the season of the southwest monsoon. Temperatures are monthly average maximums and minimums; touch a point to see its value. Values are averages of the three grid cells with records, from WorldClim 2.1 (1970–2000 normals, grid of about 4.5 km; Fick &amp; Hijmans 2017). With so few records, they are only a guide. The recorded localities are at about 800–1,000 m (the grid cells, too, are at about 760–1,040 m). The rainfall figures do not include moisture from the fog that covers the mountain slopes during the summer monsoon.'),
+('iNaturalist の観察2件（2024-01-29、karel／2024-12-17、James Bailey）','Two iNaturalist observations (2024-01-29, karel; 2024-12-17, James Bailey)'),('iNaturalist の観察（2024-12-15、James Bailey）','iNaturalist observation (2024-12-15, James Bailey)'),('iNaturalist の観察（2022-11-03、Carsten Meyer）','iNaturalist observation (2022-11-03, Carsten Meyer)'),
+('標本 Radcliffe-Smith, A. 5412（1977-10-08）<br>キュー植物園（K）<br>ラベル「Dhofar Province; Al Ayun」','Specimen Radcliffe-Smith, A. 5412 (1977-10-08)<br>Royal Botanic Gardens, Kew (K)<br>Label: “Dhofar Province; Al Ayun”'),
+('位置は約10km単位','Position rounded to about 10 km'),
+]),
+P('Annual rainfall is low, at about 160 mm, and is slightly higher in July and August, during the southwest monsoon. In this season the mountain slopes facing the sea are covered in fog, so conditions are probably moister than the rainfall figures suggest. January is the coolest month, with an average minimum of about 12°C, and May and June are the hottest, with an average maximum of about 33°C.'),
+H('Conservation status'),
+P('The population is small, and there are concerns that its habitat is deteriorating through road building and overgrazing. The Oman Red List of 2015 lists it as Near Threatened (NT).'),
+H('Cultivation'),
+P('This euphorbia is easy to grow, and grows fairly quickly.<br>I do not know exactly how much cold it tolerates, but in my conditions it comes through winter without trouble when kept at a minimum of about 7°C.<br>In strong light the branches turn grey-green. With plenty of water or fertiliser they lose this subdued colour and become a deeper green, which can serve as a guide to how you are growing it.<br>To bring out the colours seen in habitat, strong light is essential. The species may be well suited to growing under LEDs.'),
+s.INAT(484,259199501,ST,NC,'Slender grey-green branches of Euphorbia dhofarensis in habitat',D,505,'A beautiful grey-green. I would like to reproduce this colour in cultivation.'),
+COLS(s.PIC(500,'Green, upright branches of a cultivated Euphorbia dhofarensis',D+' (cultivated plant)<br>In cultivation the branches tend to grow upright.<br>This plant is a deep green; strong light is needed to bring out the natural colour.'),
+s.PIC(501,'A young potted Euphorbia dhofarensis with greyish, reddish-tinged branches',D+' (cultivated plant)<br>Grown hard, the branches take on a grey-green tone.')),
+H('Related articles'),
+UL([ja('/zukan/euphorbia-fruticosa/','<em>Euphorbia fruticosa</em>')+' (in Japanese): a species of the Arabian Peninsula described by Forsskål',
+ja('/blog/cites/','CITES and Euphorbia')+' (in Japanese): the Appendices, and the procedures for import and for trade within Japan']),
+H('References'),
+UL([ext('https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:968638-1','Plants of the World Online (Kew): <em>Euphorbia dhofarensis</em>'),WC]),
+]
+META=dict(ja=478,ja_slug='euphorbia-dhofarensis',category='field-guide',title='Euphorbia dhofarensis',slug='euphorbia-dhofarensis-en',desc='Euphorbia dhofarensis grows only in the Dhofar region of Oman, where it forms hemispherical bushes. This page covers its form, habitat and climate, its conservation status, and how to bring out its subdued grey-green colour in strong light.')

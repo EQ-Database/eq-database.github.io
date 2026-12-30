@@ -11,6 +11,60 @@
  },
  "articles": [
   {
+   "ja": 1204,
+   "ja_slug": "finding-literature",
+   "slug": "finding-literature-en",
+   "category": "articles",
+   "title": "How to find literature",
+   "desc": "Monographs, regional floras, original descriptions and online archives: the literature that helps when you want to look into euphorbias in depth, how to search it, and how to get hold of the books.",
+   "sha256": "9b4ef68d546da89b859f21eb0bcb4fa8033e34b46347123ccd5ebe563b857619"
+  },
+  {
+   "ja": 805,
+   "ja_slug": "euphorbia-tulearensis",
+   "slug": "euphorbia-tulearensis-en",
+   "category": "field-guide",
+   "title": "Euphorbia tulearensis",
+   "desc": "Euphorbia tulearensis is a slow-growing species found only on limestone near Toliara, Madagascar, and considered one of the island’s most beautiful euphorbias. This page covers its habitat, trade and CITES status, cultivation, and seed collecting.",
+   "sha256": "82384672c3ee25d3595327a93842efcf8ed6d4d654f7cc878ccba6592bdd83ff"
+  },
+  {
+   "ja": 413,
+   "ja_slug": "euphorbia-decepta-subsp-gamkensis",
+   "slug": "euphorbia-decepta-subsp-gamkensis-en",
+   "category": "field-guide",
+   "title": "Euphorbia decepta subsp. gamkensis",
+   "desc": "Euphorbia decepta subsp. gamkensis is a small medusoid euphorbia from the Klein Karoo, South Africa. This page covers its name, the type locality plants numbered GM225, how it differs from subsp. decepta, its habitat, and cultivation.",
+   "sha256": "663e215fba3c06018eb38024a8a349b0a847add1bc56583a0a11856966af0816"
+  },
+  {
+   "ja": 509,
+   "ja_slug": "euphorbia-globosa",
+   "slug": "euphorbia-globosa-en",
+   "category": "field-guide",
+   "title": "Euphorbia globosa",
+   "desc": "Euphorbia globosa, with its chains of round branches and finger-like flowers, has been grown for more than 200 years. This page covers its habitat in the Eastern Cape, its critically endangered status, cultivation, and classification.",
+   "sha256": "c30ca27749f85c5af09352eea96249de82c42e37d77594f9e4c21406da554239"
+  },
+  {
+   "ja": 478,
+   "ja_slug": "euphorbia-dhofarensis",
+   "slug": "euphorbia-dhofarensis-en",
+   "category": "field-guide",
+   "title": "Euphorbia dhofarensis",
+   "desc": "Euphorbia dhofarensis grows only in the Dhofar region of Oman, where it forms hemispherical bushes. This page covers its form, habitat and climate, its conservation status, and how to bring out its subdued grey-green colour in strong light.",
+   "sha256": "c725193eb959d59ad0d1bd60a229af88ddc42ecc1727210254400f1d619afdbb"
+  },
+  {
+   "ja": 78,
+   "ja_slug": "euphorbia-meloformis",
+   "slug": "euphorbia-meloformis-en",
+   "category": "field-guide",
+   "title": "Euphorbia meloformis",
+   "desc": "Euphorbia meloformis is a melon-shaped species from the Eastern Cape, South Africa. This page covers its distribution and habitat, how it compares with E. valida, which is now included in it, the climate of the habitat, and cultivation.",
+   "sha256": "1ea8b77044c135810baa1d3eff56511fdbc36f4030fc0777af69421e6f948179"
+  },
+  {
    "ja": 391,
    "ja_slug": "euphorbia-obesa-subsp-obesa",
    "slug": "euphorbia-obesa-subsp-obesa-en",

@@ -11,6 +11,14 @@ def COLS(*x): return '<!-- wp:columns -->\n<div class="wp-block-columns">'+'\n\n
 class Src:
     def PIC(s,i,alt,cap,size='large'):
         return f'<!-- wp:image {{"id":{i},"sizeSlug":"{size}","linkDestination":"none"}} -->\n<figure class="wp-block-image size-{size}"><img src="{s.src(i)}" alt="{alt}" class="wp-image-{i}"/><figcaption class="wp-element-caption">{cap}</figcaption></figure>\n<!-- /wp:image -->'
+    def INAT(s,i,obs,who,lic,alt,cap,w=None,note=''):
+        """iNaturalist の写真。lic は (URL, 表示名)。w は幅（px）"""
+        a=f'"width":"{w}px","height":"auto",' if w else ''
+        st=f' style="width:{w}px;height:auto"' if w else ''
+        return f'<!-- wp:image {{"id":{i},{a}"sizeSlug":"large","linkDestination":"custom"}} -->\n<figure class="wp-block-image size-large{" is-resized" if w else ""}"><a href="https://www.inaturalist.org/observations/{obs}" target="_blank" rel="noopener"><img src="{s.src(i)}" alt="{alt}" class="wp-image-{i}"{st}/></a><figcaption class="wp-element-caption">{cap}<br>© {ext("https://www.inaturalist.org/people/"+who,who)} / {ext(*lic)} (iNaturalist){"<br>"+note if note else ""}</figcaption></figure>\n<!-- /wp:image -->'
+    def WPIC(s,i,alt,cap,w,size='large',center=False):
+        """幅を決めた写真"""
+        return f'<!-- wp:image {{"id":{i},"width":"{w}px","height":"auto","sizeSlug":"{size}","linkDestination":"none"{",%salign%s:%scenter%s"%(4*(chr(34),)) if center else ""}}} -->\n<figure class="wp-block-image{" aligncenter" if center else ""} size-{size} is-resized"><img src="{s.src(i)}" alt="{alt}" class="wp-image-{i}" style="width:{w}px;height:auto"/><figcaption class="wp-element-caption">{cap}</figcaption></figure>\n<!-- /wp:image -->'
     def __init__(s,n): s.b=open(n+'.body').read().split('<!--[googlesitekit')[0]; s.used=set()
     def src(s,i):
         m=re.search(r'src="([^"]*)" alt="[^"]*" class="wp-image-%d"'%i,s.b); s.used.add(i); return m[1]
@@ -36,3 +44,5 @@ def ext(u,t): return f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 def ja(p,t): return f'<a href="{JA}{p}">{t}</a>'
 WC='Fick, S.E. &amp; Hijmans, R.J. (2017). WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. <em>International Journal of Climatology</em> 37(12): 4302–4315.'
 CC=ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')
+NC=('https://creativecommons.org/licenses/by-nc/4.0/','CC BY-NC 4.0')
+AREA='Map: OpenFreeMap (© OpenMapTiles, © OpenStreetMap contributors).'
