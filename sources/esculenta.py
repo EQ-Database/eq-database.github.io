@@ -1,0 +1,41 @@
+from lib import *
+s=Src('esculenta'); POPUP(s)
+N='<em>Euphorbia esculenta</em>'; e='<em>E. esculenta</em>'
+B=[
+P(N+' <small>Marloth</small><br>Origin: South Africa (Cape provinces)'),
+P(N+' is one of the large medusoid species (medusoid: with snake-like branches radiating from a central stem).'),
+P('The name <em>esculenta</em> is Latin for “edible”. There are accounts of people roasting and eating it, but this was not common, and the name may instead come from its use as fodder for livestock in times of drought.<br>In 1865 the <em>Uitenhage Times</em> carried an account from a farmer who had had no rain for eleven months and was suffering terrible losses of livestock. The farmer was feeding the cattle on vingerpol and dwarf euphorbias, and thought it a great pity that farmers did not grow these plants to have them ready for the dry season.<br>This too suggests that the plant was used as fodder.'),
+P('“Vingerpol” is Afrikaans for “a tuft of fingers”, and refers to '+e+'.'),
+COLS(s.INAT(827,147539296,'matjiesrivier',NC,'Euphorbia esculenta in habitat, its thick main stem standing well above the ground',N),
+ s.INAT(828,147539296,'matjiesrivier',NC,'Euphorbia esculenta in habitat, with a crown of short branches on a thick, scaly main stem',N)),
+P('The main stem is 5–20 cm across, and the whole plant reaches 15–50 (100) cm in width. The main stem of '+e+' sometimes stands as much as 30 cm above the ground. With its large size and its habit of growing among low scrub, it seems to be conspicuous even in habitat.<br>It looks very much like <em>E. huttoniae</em>, <em>E. inermis</em>, <em>E. colliculina</em> and <em>E. fortuita</em>, but those species do not normally grow up out of the ground, and this is a distinctive feature of '+e+'.<br>The flowers are also distinctive: they look as if covered in white, woolly hairs. Once it flowers, there is little chance of confusing it with another species.'),
+P('It grows in and around the Karoo, in the western part of the Eastern Cape, and seems to be common in its habitat.'),
+s.INAT(831,11059045,'botaneek',NC,'Euphorbia esculenta growing among low shrubs on an open plain, with mountains in the distance',N),
+H('Climate of the habitat'),
+P('I looked at the recorded localities on a map and in climate data. The records are concentrated in the western part of the Eastern Cape, from the Karoo around Steytlerville, Jansenville, Pearston and Kirkwood to the lowlands along the Sundays River near Addo in the south-east. The recorded localities lie at altitudes of about 60–900 m.'),
+s.CHART([
+('エスクレンタの記録地点の地図','Map of the recorded localities of Euphorbia esculenta'),
+('観察記録（iNaturalist、64件）','Observations (iNaturalist, 64)'),('標本（6件）','Specimens (6)'),
+('点をクリックすると記録の詳細が出ます。＋／−で拡大・縮小。記録：GBIF（標本）と iNaturalist（研究用グレード）、2026年12月取得。GBIFにある137件のうち、位置が確かな70件だけを載せています（栽培株、iNaturalistで位置がぼかされた記録、位置の誤差が10kmを超える記録、緯度経度のない標本などは除外）。地図：OpenFreeMap'+OFM,
+ CLICK+'Records: GBIF (specimens) and iNaturalist (research grade), retrieved December 2026. Of the 137 records in GBIF, only the 70 with reliable positions are shown. Cultivated plants, iNaturalist records with obscured positions, records with a position error of more than 10 km, specimens without coordinates and the like are left out. '+AREA),
+('月別降水量','Monthly rainfall'),('年384mm・60%が10〜3月','384 mm a year, 60% of it in October–March'),
+('月別の最高・最低気温','Average monthly maximum and minimum temperatures'),('最高 31℃（1月）／最低 4℃（7月）','Highest maximum 31°C (January), lowest minimum 4°C (July)'),
+('濃い棒は10〜3月（南半球の夏）。気温は月平均の最高・最低で、点に触れると値が出ます。WorldClim 2.1（1970〜2000年の平年値、約4.5km格子、Fick &amp; Hijmans 2017）を記録地点で読み取り、同じ格子に入る地点は1つにまとめて55か所を平均しました。月平均の値なので、実際の冷え込みはこれより厳しくなります。',
+ 'Dark bars mark October–March, summer in the Southern Hemisphere. '+TIP+'Values are from '+WCT+', read at the recorded localities, with localities in the same grid cell counted once, then averaged for 55 places. '+COLD),
+]),
+P('Annual rainfall is about 380 mm (about 290–520 mm depending on the locality). There is no clear rainy season, and a little rain falls throughout the year, with the most in February and March and the least in June. The average maximum in summer (January) is about 31°C, and the average minimum in winter (July) is about 4°C. The higher the locality and the further inland, the colder it gets: the average minimum in July is about 3–7°C depending on the locality.'),
+H('Cultivation'),
+P('For a medusoid species, this is one of the easier ones to grow.<br>Its habitat is in a particularly dry region, and it is indeed very tolerant of drought.<br>I recommend a clear contrast between watering and drying out. With too much water the branches become drawn and taper towards the tip, which badly spoils the look of the plant.<br>In habitat the branches are said not to exceed 20 cm in length, so this is one guide to whether a plant is drawn.<br>It tolerates cold well, and as long as it is kept above freezing and away from frost it comes through the winter without trouble (provided, of course, that it is healthy and well rooted before winter).<br>This is only a feeling, but I suspect it might even cope with temperatures below freezing…'),
+P('In some years it flowers well, and in others it does not flower at all. Whether it is the watering or the difference in temperature, there seems to be some condition for flowering.<br>The flowers are fragrant, with a sweet scent, but on my own plant the scent was not as strong as books had led me to expect.'),
+COLS(s.PIC(839,'Euphorbia esculenta in a pot, flowering, with the tips of its branches turned upwards','The tips of the branches turn upwards. The flowers are distinctive. (cultivated plant)'),
+ BARE(s,840,'Centre of a cultivated Euphorbia esculenta, with short new branches around the growing point')),
+COLS(BARE(s,837,'White, woolly flowers near the branch tips of a cultivated Euphorbia esculenta'),
+ BARE(s,838,'Two green seed capsules at the tip of a branch of a cultivated Euphorbia esculenta'),''),
+P('More plants are now sold in Japan, and it has become easier to obtain.<br>Wild-collected plants are sometimes sold too, but many of them seem to die because they cannot adapt to conditions in Japan.<br>Both to protect wild plants and for ease of growing, I recommend buying seed-grown plants.'),
+H('Related articles'),
+UL([ja('/zukan/euphorbia-fusca/','<em>Euphorbia fusca</em>')+' (in Japanese): a large medusoid species',
+ja('/blog/wild-collected-plants/','On wild-collected plants')+' (in Japanese): poaching in South Africa and the trade in wild plants']),
+H('References'),
+UL([ext('https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:346443-1','Plants of the World Online (Kew): Euphorbia esculenta'),WC]),
+]
+META=dict(ja=826,ja_slug='euphorbia-esculenta',category='field-guide',title='Euphorbia esculenta',slug='euphorbia-esculenta-en',desc='Euphorbia esculenta is a large medusoid species from the Eastern Cape, South Africa. This page covers its name, meaning “edible”, its use as fodder, how to tell it from similar species, the climate of its habitat, and cultivation.')

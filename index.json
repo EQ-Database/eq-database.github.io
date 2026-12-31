@@ -11,6 +11,24 @@
  },
  "articles": [
   {
+   "ja": 295,
+   "ja_slug": "propagation-cuttings",
+   "slug": "propagation-cuttings-en",
+   "category": "articles",
+   "title": "Propagating euphorbias from cuttings",
+   "desc": "How to propagate euphorbias from cuttings: what you need, when to do it, and the steps from cutting to rooting. Includes how to protect yourself from the latex, and how long to dry the cuttings.",
+   "sha256": "a48f78f6c834d96cf2cb0b862ed88a0af2abb764ae7273178c954324888c93e9"
+  },
+  {
+   "ja": 826,
+   "ja_slug": "euphorbia-esculenta",
+   "slug": "euphorbia-esculenta-en",
+   "category": "field-guide",
+   "title": "Euphorbia esculenta",
+   "desc": "Euphorbia esculenta is a large medusoid species from the Eastern Cape, South Africa. This page covers its name, meaning “edible”, its use as fodder, how to tell it from similar species, the climate of its habitat, and cultivation.",
+   "sha256": "6b1e94cf6ffe9dc588cb04e9df953ad07656e4880ca8f924ba17f95b83416f74"
+  },
+  {
    "ja": 3013,
    "ja_slug": "euphorbia-thi",
    "slug": "euphorbia-thi-en",
