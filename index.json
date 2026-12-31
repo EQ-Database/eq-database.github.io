@@ -11,6 +11,15 @@
  },
  "articles": [
   {
+   "ja": 271,
+   "ja_slug": "euphorbia-tortirama",
+   "slug": "euphorbia-tortirama-en",
+   "category": "field-guide",
+   "title": "Euphorbia tortirama",
+   "desc": "Euphorbia tortirama is a dwarf species from northern South Africa that sends up branches twisted like corkscrews from an underground stem. This page covers its name, discovery, distribution and habitat, climate, and cultivation.",
+   "sha256": "5b8eb4cb9537a76d1ee6fd0f524ec82c2acea1fe8c53b05953fcae9c59e2f03e"
+  },
+  {
    "ja": 2579,
    "ja_slug": "habitat-vegetation",
    "slug": "habitat-vegetation-en",
