@@ -11,6 +11,15 @@
  },
  "articles": [
   {
+   "ja": 3013,
+   "ja_slug": "euphorbia-thi",
+   "slug": "euphorbia-thi-en",
+   "category": "field-guide",
+   "title": "Euphorbia thi",
+   "desc": "Euphorbia thi is a spiny succulent from the Red Sea mountains of Sudan, now treated as a synonym of E. polyacantha. This page covers its Beja name, its form, how the two were told apart, the climate of its habitat, and cultivation.",
+   "sha256": "22c0cf032830663ca071f030576212497e3bc2768174e0204271103683c4c9d5"
+  },
+  {
    "ja": 2281,
    "ja_slug": "type-specimens",
    "slug": "type-specimens-en",
