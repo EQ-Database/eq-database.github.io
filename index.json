@@ -11,6 +11,15 @@
  },
  "articles": [
   {
+   "ja": 1425,
+   "ja_slug": "eq-database-guide",
+   "slug": "eq-database-guide-en",
+   "category": "articles",
+   "title": "EQ Database: keeping a record of where your plants came from",
+   "desc": "EQ Database is a free web app for recording your succulents one by one, with scientific name, field number, locality and source. This article covers how to get started, basic use, backups, and points to know before you use it.",
+   "sha256": "bfad5f677e324863822c7e1e76007b6aca323e5d88e36bf92519cf33e509ff69"
+  },
+  {
    "ja": 295,
    "ja_slug": "propagation-cuttings",
    "slug": "propagation-cuttings-en",
