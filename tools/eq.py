@@ -40,8 +40,10 @@ def build(n):
     if F(r'<img[^>]* src="([^"]+)"', b) != F(r'<img[^>]* src="([^"]+)"', h): bad.append('写真のURLが違う')
     left = set(F(r'[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]+', h))
     if left: bad.append('日本語が残っている: %s' % left)
-    js = lambda t: [re.sub(r'"[^"]*"|\'[^\']*\'', 'S', x) for x in F(r'<script>(.*?)</script>', t, re.S)]
-    if js(b) != js(h): bad.append('地図などのスクリプトの作りが変わっている')
+    js = lambda t: [re.sub(r'\s+', ' ', re.sub(r'"[^"]*"|\'[^\']*\'', 'S', re.sub(r'^\s*//.*\n', '', re.sub(r'/\*.*?\*/', '', x, flags=re.S), flags=re.M))) for x in F(r'<script>(.*?)</script>', t, re.S)]
+    bj = b
+    for x, y in m.META.get('js', []): bj = bj.replace(x, y)  # 英語版だけのスクリプトの直し
+    if js(bj) != js(h): bad.append('地図などのスクリプトの作りが変わっている')
     if any('&&' in x for x in F(r'<script>(.*?)</script>', h, re.S)): bad.append('スクリプトに && がある（WordPressで壊れる）')
     print('リンクの違い（理由が説明できるか確かめる）:', links(b) ^ links(h) or 'なし')
     for t in ('<h2', '<li', '<td', '<strong'):

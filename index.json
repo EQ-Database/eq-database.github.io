@@ -11,6 +11,60 @@
  },
  "articles": [
   {
+   "ja": 2579,
+   "ja_slug": "habitat-vegetation",
+   "slug": "habitat-vegetation-en",
+   "category": "articles",
+   "title": "Vegetation of South Africa: thorny thicket and the Karoo plains",
+   "desc": "Euphorbia obesa grows on dry plains with scattered low shrubs, E. meloformis in thorny thicket. Maps of South Africa show the vegetation in which 13 species in the field guide grow.",
+   "sha256": "b2e4e11ef852e608d7821438fa08724e5b6fafcbd6d71609be94a39c446629a6"
+  },
+  {
+   "ja": 2462,
+   "ja_slug": "habitat-soil",
+   "slug": "habitat-soil-en",
+   "category": "articles",
+   "title": "Soils of South Africa: alkaline in the dry west, acidic in the east",
+   "desc": "The soil where Euphorbia obesa grows wild is slightly alkaline, while akadama and Kanuma pumice are slightly acidic. This article compares the pH of common potting materials with the soils of South Africa where 13 species grow.",
+   "sha256": "9aca6d9a57c27e20a75503f7b2d782e649deabda60f242c7df69815c64337537"
+  },
+  {
+   "ja": 2459,
+   "ja_slug": "habitat-geology",
+   "slug": "habitat-geology-en",
+   "category": "articles",
+   "title": "Rocks of South Africa: land left by ice, sea and rivers",
+   "desc": "Euphorbia obesa grows mostly on mudstone and shale, E. tortirama on granite and gneiss. The records of 13 species are overlaid on a geological map to show how ice, sea and rivers made the land of South Africa.",
+   "sha256": "20f3da4946df27fe1aa4abf92a4d6eb1e1651ee1d91772fb6e4ed894f31b2bea"
+  },
+  {
+   "ja": 2411,
+   "ja_slug": "habitat-temperature",
+   "slug": "habitat-temperature-en",
+   "category": "articles",
+   "title": "Temperature in South Africa: cold winter nights and hot summer days",
+   "desc": "The average minimum temperature in July is below 0°C in 22% of South Africa. Maps and graphs show where winter nights are cold and summer days hot, how temperature relates to elevation, and how the east and west coasts differ.",
+   "sha256": "4fb6cab9ccf259d37362ae8c3d6d82614cf4a2f01435e62f7ccc816fb0a610c1"
+  },
+  {
+   "ja": 2384,
+   "ja_slug": "habitat-rainfall",
+   "slug": "habitat-rainfall-en",
+   "category": "articles",
+   "title": "Rainy seasons in South Africa: winter, summer and year-round rain",
+   "desc": "Cape Town and Bloemfontein receive almost the same amount of rain a year, but in opposite seasons. Maps and monthly rainfall show where winter, summer and year-round rainfall occur in South Africa, and why.",
+   "sha256": "c8944c0bc193d73518dd11e3d4979d5aaa027be3f4f8d36493cb6fe75697a791"
+  },
+  {
+   "ja": 2351,
+   "ja_slug": "habitat-topography",
+   "slug": "habitat-topography-en",
+   "category": "articles",
+   "title": "Landforms and elevation of South Africa: the Great Escarpment and the interior plateau",
+   "desc": "Even at the same latitude, winter nights in South Africa can differ by more than 10°C. This article looks at the Great Escarpment and the interior plateau through west–east and south–north cross-sections and July minimum temperatures.",
+   "sha256": "ff3913eecc674e7aa472c4c8673b5dfda9930fe6e027409a64313467fd472580"
+  },
+  {
    "ja": 1425,
    "ja_slug": "eq-database-guide",
    "slug": "eq-database-guide-en",
